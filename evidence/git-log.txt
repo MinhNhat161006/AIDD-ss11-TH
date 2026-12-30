@@ -1,0 +1,31 @@
+commit 288fb4fa43d83646121e1fecb4d80e8034977eb9
+Author: MinhNhat161006 <https://github.com/MinhNhat161006>
+Date:   Wed Dec 30 15:23:52 2026 +0700
+
+    Thêm file ghi lịch sử chat với Agent từng bước
+
+ CHAT_HISTORY.md | 80 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+
+commit 0c6b2931b418a14b221c6520093dadcc26766033
+Author: MinhNhat161006 <https://github.com/MinhNhat161006>
+Date:   Wed Dec 30 15:08:35 2026 +0700
+
+    Demo TDD với Agent: test là cảm biến, red-green-refactor, thực thi theo lô
+
+ README.md             | 24 ++++++++++++++++++++++++
+ src/app.js            | 24 +++++++++++++++++++++---
+ tests/booking.test.js | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 81 insertions(+), 3 deletions(-)
+
+commit ceecc5074b21ece0bad79905982fbea8df4db3f1
+Author: Demo <demo@example.com>
+Date:   Wed Dec 30 12:37:37 2026 +0700
+
+    Dự án mẫu
+
+ package.json          |  6 ++++++
+ src/app.js            | 40 ++++++++++++++++++++++++++++++++++++++++
+ tests/booking.test.js | 16 ++++++++++++++++
+ tests/helper.js       | 19 +++++++++++++++++++
+ 4 files changed, 81 insertions(+)
