@@ -1,5 +1,21 @@
 import http from 'node:http';
 
+async function readJson(req) {
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  return JSON.parse(raw);
+}
+
+function validateBooking({ room, date, start, end }, now) {
+  if (!room || !date || !start || !end || start >= end) {
+    return 'Thời gian đặt phòng không hợp lệ';
+  }
+  if (`${date}T${start}` < now()) {
+    return 'Không thể đặt phòng trong quá khứ';
+  }
+  return null;
+}
+
 // now: hàm trả về thời điểm hiện tại, dạng 'YYYY-MM-DDTHH:MM'
 export function createApp({ now }) {
   const bookings = [];
@@ -15,9 +31,11 @@ export function createApp({ now }) {
     }
 
     if (req.method === 'POST' && req.url === '/bookings') {
-      let raw = '';
-      for await (const chunk of req) raw += chunk;
-      const { room, date, start, end } = JSON.parse(raw);
+      const payload = await readJson(req);
+      const validationError = validateBooking(payload, now);
+      if (validationError) return send(400, { error: validationError });
+
+      const { room, date, start, end } = payload;
       const clash = bookings.some((b) =>
         b.status === 'Đã đặt' && b.room === room && b.date === date &&
         start < b.end && b.start < end);
